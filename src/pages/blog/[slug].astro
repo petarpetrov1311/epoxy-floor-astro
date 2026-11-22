@@ -1,16 +1,18 @@
 ---
 import BlogLayout from '../../layouts/BlogLayout.astro';
-import { blogEntries } from '../../lib/blog-content.mjs';
-export function getStaticPaths() {
-  const documents = import.meta.glob('../../../handoff/content/blog/[!_]*.md', { eager: true });
-  return Object.entries(documents).filter(([, document]) => !document.frontmatter.draft).map(([path, document]) => {
-    const slug = document.frontmatter.slug || path.split('/').pop().replace('.md', '');
-    return { params: { slug }, props: { document } };
+import { blogCategories, blogImage } from '../../lib/blog-content.mjs';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const entries = await getCollection('blog', ({ data }) => !data.draft);
+  return entries.map((entry) => {
+    const slug = entry.data.slug || entry.id;
+    return { params: { slug }, props: { contentEntry: entry } };
   });
 }
-const { document } = Astro.props;
-const entry = blogEntries.find(entry => entry.data.slug === Astro.params.slug);
-if (!entry) throw new Error(`Unknown blog article: ${Astro.params.slug}`);
-const { Content, getHeadings } = document;
+const { contentEntry } = Astro.props;
+const body = contentEntry.body || '';
+const entry = { id: `blog/${contentEntry.id}`, url: `/blog/${contentEntry.data.slug || contentEntry.id}`, data: contentEntry.data,
+  image: blogImage(contentEntry), readTime: `${Math.max(1, Math.ceil(body.split(/\s+/u).length / 200))} мин`, category: blogCategories[contentEntry.data.category] };
+const { Content, headings } = await render(contentEntry);
 ---
-<BlogLayout entry={entry} headings={getHeadings()}><Content /></BlogLayout>
+<BlogLayout entry={entry} headings={headings}><Content /></BlogLayout>

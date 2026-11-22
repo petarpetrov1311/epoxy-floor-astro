@@ -1,10 +1,8 @@
 ---
 import ServicePageShell from '../service/ServicePageShell.astro';
-import { floorIdentity } from '../../lib/floor-content.mjs';
 import { Check } from 'lucide-react';
-const { document } = Astro.props;
+const { document, entry } = Astro.props;
 const page = document.frontmatter;
-const entry = floorIdentity(page);
 ---
 <ServicePageShell document={document} entry={entry}>
   {page.features?.length > 0 && <div slot="summary" class="floor-features"><ul class="home-container">{page.features.map(feature => <li><Check size={20} aria-hidden="true" /><span>{feature}</span></li>)}</ul></div>}

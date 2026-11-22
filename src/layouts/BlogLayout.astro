@@ -1,5 +1,5 @@
 ---
-import Footer from '../components/landing/Footer.jsx';
+import Footer from '../components/landing/Footer.astro';
 import Navbar from '../components/landing/Navbar.astro';
 import Layout from './Layout.astro';
 import { ArrowLeft } from 'lucide-react';
@@ -7,7 +7,7 @@ import ServiceFaq from '../components/service/ServiceFaq.astro';
 import ServiceRelated from '../components/service/ServiceRelated.astro';
 import ServiceActions from '../components/service/ServiceActions.astro';
 import { buildSeo, SITE_CFG } from '../lib/floor-seo.mjs';
-import { floorRelated } from '../lib/floor-content.mjs';
+import { getCollection } from 'astro:content';
 import { dateISO, dateLabel } from '../lib/blog-content.mjs';
 import '../styles/home.css';
 import '../styles/service-page.css';
@@ -22,7 +22,14 @@ const category = entry?.category || metadata.category;
 const readTime = entry?.readTime || metadata.readTime;
 const hasArticleHero = Boolean(image && excerpt) || Boolean(entry);
 const seo = entry ? buildSeo('blog', metadata, entry.url, { pageId: entry.id, hero: entry.image }) : undefined;
-const related = floorRelated(metadata.related || []);
+const relatedSources = [...await getCollection('nastilki'), ...await getCollection('applications'), ...await getCollection('pages'), ...await getCollection('blog')];
+const related = (metadata.related || []).map((id) => {
+  const [collection, entryId] = id.split('/');
+  const target = relatedSources.find((candidate) => candidate.collection === collection && candidate.id === entryId);
+  if (!target || target.data.noindex || target.data.draft) return null;
+  const url = collection === 'pages' ? `/${target.data.slug}` : collection === 'blog' ? `/blog/${target.data.slug || target.id}` : `/nastilki/${target.data.slug}`;
+  return { ...target, url };
+}).filter(Boolean);
 const sections = headings.filter(heading => heading.depth === 2);
 const phone = 'tel:' + SITE_CFG.organization.telephone;
 ---

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { blogEntries, publishedBlogEntries, dateISO } from '../src/lib/blog-content.mjs';
-import { floorRelated } from '../src/lib/floor-content.mjs';
+import { blogEntries, publishedBlogEntries, floorRelated } from './content-fixtures.mjs';
+import { dateISO } from '../src/lib/blog-content.mjs';
 import { SITE } from '../src/lib/floor-seo.mjs';
 const read = url => readFileSync(`dist${url}/index.html`, 'utf8');
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');

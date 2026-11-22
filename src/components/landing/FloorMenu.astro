@@ -1,5 +1,8 @@
 ---
-import { systemLinks, applicationLinks } from '../../data/navigation';
+import { getCollection } from 'astro:content';
+const [floors, applications] = await Promise.all([getCollection('nastilki'), getCollection('applications')]);
+const systemLinks = floors.sort((a, b) => a.data.navOrder - b.data.navOrder).map(({ data }) => ({ label: data.navLabel || data.title, href: `/nastilki/${data.slug}` }));
+const applicationLinks = applications.sort((a, b) => (a.data.navLabel || a.data.title).localeCompare(b.data.navLabel || b.data.title, 'bg')).map(({ data }) => ({ label: data.navLabel || data.title, href: `/nastilki/${data.slug}` }));
 ---
 <div class="floor-menu-groups">
   {[{ title: 'По вид настилка', links: systemLinks }, { title: 'По приложение', links: applicationLinks }].map(group => <div><p class="group-title">{group.title}</p>{group.links.map(link => <a href={link.href}>{link.label}</a>)}</div>)}

@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { load } from 'js-yaml';
-import { publishedProjects } from '../src/lib/projects.mjs';
+import { publishedProjects } from './project-fixtures.mjs';
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');

@@ -45,6 +45,7 @@ handoff/content/*
 !handoff/content/blog/
 !handoff/content/nastilki/
 !handoff/content/pages/
+!handoff/content/legal/
 !handoff/content/proekti/
 
 handoff/content/applications/*
@@ -56,6 +57,8 @@ handoff/content/nastilki/*
 !handoff/content/nastilki/*.md
 handoff/content/pages/*
 !handoff/content/pages/*.md
+handoff/content/legal/*
+!handoff/content/legal/*.md
 handoff/content/proekti/*
 !handoff/content/proekti/[!_]*.md
 

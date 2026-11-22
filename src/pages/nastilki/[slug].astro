@@ -5,21 +5,22 @@ import ServicePageLayout from '../../components/landing/ServicePageLayout.jsx';
 import MobileServiceGallery from '../../components/landing/MobileServiceGallery.jsx';
 import PhotoThumbnailSlider from '../../components/landing/PhotoThumbnailSlider.jsx';
 import Navbar from '../../components/landing/Navbar.astro';
-import Footer from '../../components/landing/Footer.jsx';
+import Footer from '../../components/landing/Footer.astro';
 import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
 
 import { services } from '../../data/services.js';
 
-export function getStaticPaths() {
-  const documents = import.meta.glob('../../../handoff/content/{nastilki,applications}/*.md', { eager: true });
+export async function getStaticPaths() {
+  const documents = [...await getCollection('nastilki'), ...await getCollection('applications')];
   const seen = new Map();
-  const modern = Object.entries(documents).flatMap(([path, document]) => {
-    const id = path.split('/').pop().replace('.md', '');
-    const slugs = document.frontmatter.type === 'application' ? [document.frontmatter.slug] : [...new Set([id, document.frontmatter.slug])];
+  const modern = documents.flatMap((entry) => {
+    const id = entry.id;
+    const slugs = entry.collection === 'applications' ? [entry.data.slug] : [...new Set([id, entry.data.slug])];
     return slugs.map(slug => {
-      if (seen.has(slug)) throw new Error(`Duplicate route /nastilki/${slug}: ${seen.get(slug)} and ${path}`);
-      seen.set(slug, path);
-      return { params: { slug }, props: { document } };
+      if (seen.has(slug)) throw new Error(`Duplicate route /nastilki/${slug}: ${seen.get(slug)} and ${entry.id}`);
+      seen.set(slug, entry.id);
+      return { params: { slug }, props: { entry } };
     });
   });
   const occupied = new Set(modern.map(route => route.params.slug));
@@ -29,12 +30,15 @@ export function getStaticPaths() {
   return [...modern, ...legacy];
 }
 
-const { document } = Astro.props;
+const { entry } = Astro.props;
 const service = services[Astro.params.slug];
+const registryEntry = entry ? { id: `${entry.collection}/${entry.id}`, data: entry.data, url: `/nastilki/${entry.data.slug}` } : null;
+const rendered = entry ? await render(entry) : null;
+const document = entry ? { frontmatter: entry.data, Content: rendered.Content, getHeadings: () => rendered.headings } : null;
 ---
 
 <!-- Both Markdown collections render complete HTML; only the unmatched original system retains its legacy layout. -->
-{document ? (document.frontmatter.type === 'application' ? <ApplicationPage document={document} /> : <FloorPage document={document} />) : <Layout title={`${service.title} | Epoxy Floors`}>
+{document ? (document.frontmatter.type === 'application' ? <ApplicationPage document={document} entry={registryEntry} /> : <FloorPage document={document} entry={registryEntry} />) : <Layout title={`${service.title} | Epoxy Floors`}>
   <Navbar />
   <ServicePageLayout {...service}>
     <MobileServiceGallery slot="mobileGallery" title={service.title} image={service.image} gallery={service.gallery} client:visible />

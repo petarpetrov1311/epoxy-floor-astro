@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../landing/Navbar.astro';
-import Footer from '../landing/Footer.jsx';
+import Footer from '../landing/Footer.astro';
 import FloorGallery from '../landing/FloorGallery.astro';
 import ServiceHero from './ServiceHero.astro';
 import ServiceContents from './ServiceContents.astro';
@@ -11,7 +11,7 @@ import ServiceActions from './ServiceActions.astro';
 import { mediaFor } from '../../lib/floor-media.mjs';
 import { buildSeo, SITE_CFG } from '../../lib/floor-seo.mjs';
 import { PRICES_CONFIRMED, priceSentence, pricesFor, priceText, vatText } from '../../lib/floor-pricing.mjs';
-import { floorRelated } from '../../lib/floor-content.mjs';
+import { getCollection } from 'astro:content';
 import '../../styles/home.css';
 import '../../styles/service-page.css';
 const { document, entry } = Astro.props;
@@ -22,7 +22,14 @@ const faqs = (page.faqs || []).map(faq => {
   const price = faq.price && PRICES_CONFIRMED ? priceSentence(entry.id) : null;
   return { ...faq, a: price ? `${price} ${faq.a}` : faq.a };
 });
-const related = floorRelated(page.related);
+const relatedSources = [...await getCollection('nastilki'), ...await getCollection('applications'), ...await getCollection('pages'), ...await getCollection('blog')];
+const related = (page.related || []).map((id) => {
+  const [collection, entryId] = id.split('/');
+  const target = relatedSources.find((candidate) => candidate.collection === collection && candidate.id === entryId);
+  if (!target || target.data.noindex || target.data.draft) return null;
+  const url = collection === 'pages' ? `/${target.data.slug}` : collection === 'blog' ? `/blog/${target.data.slug || target.id}` : `/nastilki/${target.data.slug}`;
+  return { ...target, url };
+}).filter(Boolean);
 const prices = PRICES_CONFIRMED ? pricesFor(entry.id) : [];
 const headingList = getHeadings();
 const mainHeadings = headingList.filter(heading => heading.depth === 2);

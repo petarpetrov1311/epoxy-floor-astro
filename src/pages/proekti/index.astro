@@ -1,11 +1,14 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/landing/Navbar.astro';
-import Footer from '../../components/landing/Footer.jsx';
+import Footer from '../../components/landing/Footer.astro';
 import { buildSeo } from '../../lib/floor-seo.mjs';
-import { publishedProjects } from '../../lib/projects.mjs';
+import { getCollection } from 'astro:content';
+import { deriveProjects } from '../../lib/projects.mjs';
 import '../../styles/home.css';
 
+const [projectEntries, floors, applications] = await Promise.all([getCollection('proekti'), getCollection('nastilki'), getCollection('applications')]);
+const publishedProjects = deriveProjects(projectEntries.filter(({ data }) => !data.draft), [...floors, ...applications]);
 const seo = buildSeo('hub', { title: 'Изпълнени проекти', seoTitle: 'Изпълнени проекти | EPOXY FLOORS', description: 'Реални обекти с епоксидни, мортелни и полиуретан-циментови подови системи, изпълнени от EPOXY FLOORS.' }, '/proekti');
 ---
 <Layout title={seo.title} description={seo.description} seo={seo}>

@@ -1,55 +1,61 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/landing/Navbar.astro';
-import Footer from '../components/landing/Footer.jsx';
+import Footer from '../components/landing/Footer.astro';
 import { ArrowRight, ChevronDown, Phone } from 'lucide-react';
 import { PRICING, PRICES_CONFIRMED, priceText, vatText } from '../lib/floor-pricing.mjs';
 import '../styles/home.css';
-
-const documents = import.meta.glob('../../handoff/content/pages/*.md', { eager: true });
-export function getStaticPaths() {
-  const documents = import.meta.glob('../../handoff/content/pages/*.md', { eager: true });
-  return Object.values(documents).filter((document: any) => document.frontmatter.slug !== 'home').map((document: any) => ({ params: { slug: document.frontmatter.slug }, props: { document } }));
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const pageEntries = await getCollection('pages', ({ id }) => id !== 'home');
+  const legalEntries = await getCollection('legal');
+  return [
+    ...pageEntries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry, legal: false } })),
+    ...legalEntries.map((entry) => ({ params: { slug: entry.id }, props: { entry, legal: true } })),
+  ];
 }
-const { document } = Astro.props;
-const { frontmatter: page, Content, getHeadings } = document;
+const { entry, legal = false } = Astro.props;
+const { Content, headings: collectionHeadings } = await render(entry);
+const page = entry.data;
+const title = page.seoTitle || page.title;
 const pagePrices = page.slug === 'tsena-nastilki' && PRICES_CONFIRMED
   ? PRICING.items.filter((price: any) => price.pages.includes('pages/tsena-nastilki'))
   : [];
-const headings = getHeadings().filter((heading: any) => heading.depth === 2);
+const headings = legal ? [] : collectionHeadings.filter((heading: any) => heading.depth === 2);
 const images: Record<string, string> = {
   'za-nas': '/images/projects/about-us2.jpg',
   'tsena-nastilki': '/images/projects/oborudvane1.jpg',
   'tehnologia-i-materiali': '/images/projects/oborudvane2.jpg',
   'sravneniya': '/images/projects/parking.jpg',
 };
+const pageEntries = await getCollection('pages');
 const related = (page.related || []).flatMap((reference: string) => {
-  const target: any = Object.values(documents).find((entry: any) => `pages/${entry.frontmatter.slug}` === reference);
-  if (target) return [{ title: target.frontmatter.title, href: `/${target.frontmatter.slug}` }];
+  const target: any = pageEntries.find((candidate: any) => `pages/${candidate.id}` === reference);
+  if (target) return [{ title: target.data.title, href: `/${target.data.slug}` }];
   if (reference === 'nastilki/epoksidni') return [{ title: 'Епоксидни подови настилки', href: '/nastilki/epoksidni' }];
   return [];
 });
 ---
-<Layout title={page.seoTitle} description={page.description}>
-  <Navbar />
+<Layout title={title} description={page.description} robots={legal ? 'noindex, follow' : undefined}>
+  {!legal && <Navbar />}
   <main>
     <header class="document-hero">
-      <img src={images[page.slug]} alt="" width="1600" height="1000" fetchpriority="high" />
+      {!legal && <img src={images[page.slug]} alt="" width="1600" height="1000" fetchpriority="high" />}
       <div class="home-container document-hero-content">
         <nav aria-label="Път до страницата" class="document-breadcrumbs"><a href="/">Начало</a><span aria-hidden="true">/</span><span>{page.slug === 'tsena-nastilki' ? 'Цени' : page.title}</span></nav>
         <h1>{page.title}</h1>{page.subtitle && <p>{page.subtitle}</p>}
-        <div class="hero-actions"><a class="home-button" href="/#contact">Заявете безплатен оглед <ArrowRight size={18} aria-hidden="true" /></a><a class="home-button secondary" href="#page-content">Прочетете повече</a></div>
+        {!legal && <div class="hero-actions"><a class="home-button" href="/#contact">Заявете безплатен оглед <ArrowRight size={18} aria-hidden="true" /></a><a class="home-button secondary" href="#page-content">Прочетете повече</a></div>}
       </div>
     </header>
     <div class="home-container document-layout">
-      <aside class="document-aside"><nav aria-label="На тази страница"><h2>На тази страница</h2>{headings.map((heading: any) => <a href={`#${heading.slug}`}>{heading.text}<ArrowRight size={16} aria-hidden="true" /></a>)}{page.faqs?.length > 0 && <a href="#faq">Често задавани въпроси<ArrowRight size={16} aria-hidden="true" /></a>}</nav><a class="document-phone" href="tel:+359898512776"><Phone size={18} aria-hidden="true" />+359 898 512 776</a></aside>
+      {!legal && <aside class="document-aside"><nav aria-label="На тази страница"><h2>На тази страница</h2>{headings.map((heading: any) => <a href={`#${heading.slug}`}>{heading.text}<ArrowRight size={16} aria-hidden="true" /></a>)}{page.faqs?.length > 0 && <a href="#faq">Често задавани въпроси<ArrowRight size={18} aria-hidden="true" /></a>}</nav><a class="document-phone" href="tel:+359898512776"><Phone size={18} aria-hidden="true" />+359 898 512 776</a></aside>}
       <article id="page-content" class="document-prose"><Content /></article>
     </div>
     {pagePrices.length > 0 && <section class="home-section"><div class="home-container faq-container"><h2>Ориентировъчни цени</h2><div class="heading-rule"></div><div class="document-price-table-wrap"><table class="document-price-table"><thead><tr><th scope="col">Система</th><th scope="col">Ориентировъчна цена</th></tr></thead><tbody>{pagePrices.map((price: any) => <tr><td>{price.name}{price.note && <small>{price.note}</small>}</td><td>{priceText(price)}</td></tr>)}</tbody></table></div>{vatText() && <p>{vatText()}</p>}{PRICING.terms && <p>{PRICING.terms}</p>}</div></section>}
     {page.faqs?.length > 0 && <section id="faq" class="home-section problem-section"><div class="home-container faq-container"><h2>Често задавани въпроси</h2><div class="heading-rule"></div>{page.faqs.map((faq: any) => <details class="home-faq"><summary>{faq.q}<ChevronDown size={20} aria-hidden="true" /></summary><p>{faq.a}</p></details>)}</div></section>}
     {related.length > 0 && <section class="home-section"><div class="home-container"><h2>Свързани страници</h2><div class="heading-rule"></div><div class="document-related">{related.map((entry: any) => <a href={entry.href}>{entry.title}<ArrowRight size={20} aria-hidden="true" /></a>)}</div></div></section>}
   </main>
-  <Footer />
+  {!legal && <Footer />}
 </Layout>
 <style>
   .document-hero { position: relative; isolation: isolate; background: #1A1A2E; color: white; }

@@ -1,15 +1,15 @@
 {
   "title": "SEO Metadata Validation",
   "status": "PASSED",
-  "generatedAt": "2026-11-03T20:20:35.541Z",
-  "startedAt": "2026-11-03T20:20:35.473Z",
-  "durationMs": 68.61,
+  "generatedAt": "2026-11-22T09:20:00.566Z",
+  "startedAt": "2026-11-22T09:20:00.525Z",
+  "durationMs": 40.89,
   "summary": {
-    "markdownFilesDiscovered": 38,
+    "markdownFilesDiscovered": 40,
     "pagesTested": 35,
     "passedPages": 35,
     "failedPages": 0,
-    "skippedPages": 3,
+    "skippedPages": 5,
     "totalMetadataChecks": 277,
     "passedMetadataChecks": 277,
     "failedMetadataChecks": 0
@@ -1373,6 +1373,14 @@
     {
       "source": "handoff/content/blog/_shablon.md",
       "reason": "Underscore-prefixed content templates are excluded by the site convention."
+    },
+    {
+      "source": "handoff/content/legal/politika-za-biskvitki.md",
+      "reason": "No SEO route mapping is defined for this Markdown file."
+    },
+    {
+      "source": "handoff/content/legal/privacy-policy.md",
+      "reason": "No SEO route mapping is defined for this Markdown file."
     },
     {
       "source": "handoff/content/onboarding/quiz.md",

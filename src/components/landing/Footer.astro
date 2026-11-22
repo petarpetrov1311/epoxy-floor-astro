@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import { Phone, Mail } from 'lucide-react';
+
+const [floors, applications] = await Promise.all([getCollection('nastilki'), getCollection('applications')]);
+const serviceLinks = [
+  ...floors.sort((a, b) => a.data.navOrder - b.data.navOrder).map(({ data }) => ({ label: data.navLabel || data.title, href: `/nastilki/${data.slug}` })),
+  ...applications.sort((a, b) => (a.data.navLabel || a.data.title).localeCompare(b.data.navLabel || b.data.title, 'bg')).map(({ data }) => ({ label: data.navLabel || data.title, href: `/nastilki/${data.slug}` })),
+];
+const navLinks = [
+  { label: 'Начало', href: '/#hero' }, { label: 'Настилки', href: '/nastilki' },
+  { label: 'За нас', href: '/za-nas' }, { label: 'Блог', href: '/blog' },
+  { label: 'Проекти', href: '/proekti' }, { label: 'Цени', href: '/tsena-nastilki' },
+  { label: 'Сравнения', href: '/sravneniya' }, { label: 'Технология и материали', href: '/tehnologia-i-materiali' },
+  { label: 'Контакти', href: '/kontakti' },
+];
+---
+<footer class="bg-navy text-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-14">
+    <div class="grid md:grid-cols-3 gap-10">
+      <div>
+        <img src="/images/site/logo-hero-footer.png" alt="Epoxy Floors" class="h-14 w-auto object-contain mb-5" />
+        <p class="text-white/60 text-sm leading-relaxed mb-5">Иноваторите на пазара на индустриални и декоративни подови настилки. Висококачествени материали от Германия и Холандия. Гаранция 5 години по договор.</p>
+        <div class="space-y-2">
+          <a href="tel:+359898512776" class="flex items-center gap-2 text-sm text-white/70 hover:text-primary transition-colors"><Phone class="w-4 h-4 text-primary" />+359 898 512 776</a>
+          <a href="mailto:epoxy_fl@abv.bg" class="flex items-center gap-2 text-sm text-white/70 hover:text-primary transition-colors"><Mail class="w-4 h-4 text-primary" />epoxy_fl@abv.bg</a>
+        </div>
+      </div>
+      <div><h3 class="font-bold text-sm tracking-wider uppercase mb-5 text-white">Настилки</h3><ul class="space-y-2.5">{serviceLinks.map(link => <li><a href={link.href} class="text-sm text-white/60 hover:text-primary transition-colors">{link.label}</a></li>)}</ul></div>
+      <div><h3 class="font-bold text-sm tracking-wider uppercase mb-5 text-white">Навигация</h3><ul class="space-y-2.5">{navLinks.map(link => <li><a href={link.href} class="text-sm text-white/60 hover:text-primary transition-colors">{link.label}</a></li>)}</ul></div>
+    </div>
+  </div>
+  <div class="border-t border-white/10"><div class="max-w-7xl mx-auto px-6 lg:px-8 py-5 flex flex-col md:flex-row justify-between items-center gap-3">
+    <p class="text-xs text-white/40">© {new Date().getFullYear()} EPOXY FLOORS. Всички права запазени.</p>
+    <p class="text-xs text-white/40">Индустриални и декоративни подови настилки</p>
+    <nav aria-label="Правна информация" class="flex gap-4 text-xs text-white/50"><a href="/privacy-policy" class="hover:text-white">Политика за поверителност</a><a href="/politika-za-biskvitki" class="hover:text-white">Политика за бисквитки</a></nav>
+  </div></div>
+</footer>

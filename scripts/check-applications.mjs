@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { floorRegistry, floorRelated } from '../src/lib/floor-content.mjs';
+import { floorRegistry, floorRelated } from './content-fixtures.mjs';
 import { mediaFor } from '../src/lib/floor-media.mjs';
 import { SITE } from '../src/lib/floor-seo.mjs';
 import { PRICES_CONFIRMED } from '../src/lib/floor-pricing.mjs';

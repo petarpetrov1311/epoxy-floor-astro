@@ -1,5 +1,7 @@
 ---
-import { frontmatter as home } from '../../../handoff/content/pages/home.md';
+import { getEntry } from 'astro:content';
+const homeEntry = await getEntry('pages', 'home');
+const home = homeEntry.data;
 
 const formatNumber = (value) => new Intl.NumberFormat('bg-BG').format(value).replaceAll('\u00a0', ' ');
 const numericStats = home.stats

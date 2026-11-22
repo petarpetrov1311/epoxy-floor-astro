@@ -1,12 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../landing/Navbar.astro';
-import Footer from '../landing/Footer.jsx';
+import Footer from '../landing/Footer.astro';
 import { ArrowRight, Clock } from 'lucide-react';
-import { publishedBlogEntries, dateISO, dateLabel } from '../../lib/blog-content.mjs';
+import { blogCategories, blogImage, dateISO, dateLabel } from '../../lib/blog-content.mjs';
+import { getCollection } from 'astro:content';
 import { buildSeo, SITE } from '../../lib/floor-seo.mjs';
 import '../../styles/home.css';
 const seo = buildSeo('hub', { title: 'Блог', seoTitle: 'Блог — избор и поддръжка на настилки | EPOXY FLOORS', description: 'Практични ръководства и сравнения за избор, изпълнение и поддръжка на подови настилки.' }, '/blog');
+const publishedBlogEntries = (await getCollection('blog', ({ data }) => !data.draft && !data.noindex)).sort((a,b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()).map(entry => ({
+  id: `blog/${entry.id}`, url: `/blog/${entry.data.slug || entry.id}`, data: entry.data, image: blogImage(entry), category: blogCategories[entry.data.category],
+  readTime: `${Math.max(1, Math.ceil((entry.body || '').split(/\s+/u).length / 200))} мин`,
+}));
 seo.ld[0]['@graph'].push({ '@type': 'ItemList', itemListElement: publishedBlogEntries.map((entry, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + entry.url, name: entry.data.title })) });
 ---
 <Layout title={seo.title} description={seo.description} seo={seo}>

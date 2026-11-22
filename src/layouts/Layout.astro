@@ -2,6 +2,7 @@
 import '../styles/global.css';
 
 const { title = 'Epoxy Floors | Подови настилки', description = 'Индустриални и декоративни епоксидни подови настилки.', seo } = Astro.props;
+const robots = Astro.props.robots;
 ---
 
 <!doctype html>
@@ -13,6 +14,7 @@ const { title = 'Epoxy Floors | Подови настилки', description = '�
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		{robots && <meta name="robots" content={robots} />}
 		<title>{title}</title>
         {seo && <>
           <link rel="canonical" href={seo.canonical} />

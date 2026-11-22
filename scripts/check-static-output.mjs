@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { services } from '../src/data/services.js';
-import { publishedProjects } from '../src/lib/projects.mjs';
+import { publishedProjects } from './project-fixtures.mjs';
 
 // Run after the production build. These checks inspect HTML before any JS runs.
 const read = path => readFileSync(join('dist', path), 'utf8');

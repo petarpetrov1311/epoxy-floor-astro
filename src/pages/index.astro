@@ -1,13 +1,15 @@
 ---
-import { frontmatter as home } from '../../handoff/content/pages/home.md';
+import { getEntry } from 'astro:content';
 import HomeContent from '../components/landing/HomeContent.astro';
 import '../styles/home.css';
 import QuoteForm from '../components/landing/QuoteForm.jsx';
-import Footer from '../components/landing/Footer.jsx';
+import Footer from '../components/landing/Footer.astro';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/landing/Hero.astro';
 import Navbar from '../components/landing/Navbar.astro';
 import Stats from '../components/landing/Stats.astro';
+const homeEntry = await getEntry('pages', 'home');
+const home = homeEntry.data;
 ---
 
 <Layout title={home.seoTitle} description={home.description}>
