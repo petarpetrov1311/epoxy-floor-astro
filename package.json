@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "redirects": "node scripts/build-redirects.mjs",
-    "build": "node scripts/build-redirects.mjs && astro build",
+    "build": "astro build",
     "test:seo": "node scripts/test-seo-reference.mjs",
     "test:api": "node scripts/check-quote-api.mjs",
     "test:static": "node scripts/check-static-output.mjs && node scripts/check-floor-template.mjs && node scripts/check-applications.mjs && node scripts/check-blog.mjs && node scripts/check-consent.mjs && node scripts/check-quote-api.mjs",
