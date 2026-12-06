@@ -78,6 +78,12 @@ const links = [
   const nav = document.querySelector<HTMLElement>('[data-navigation]')!;
   const menus = [...nav.querySelectorAll<HTMLDetailsElement>('details')];
   function closeMenus() { menus.forEach(menu => { menu.open = false; }); }
+  menus.forEach(menu => menu.addEventListener('toggle', () => {
+    if (!menu.open) return;
+    menus.forEach(other => {
+      if (other !== menu && other.open && !other.contains(menu)) other.open = false;
+    });
+  }));
   function updateSurface() {
     const scrolled = window.scrollY > 60;
     nav.dataset.scrolled = String(scrolled);

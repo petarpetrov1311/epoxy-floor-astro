@@ -103,9 +103,9 @@ const phone = 'tel:' + SITE_CFG.organization.telephone;
  .markdown-content :global(blockquote:has(> p > strong) p) { margin: 0; font-weight: 700; line-height: 1.7; }
  .markdown-content :global(a) { color: #1F262E; font-weight: 600; text-decoration: underline; text-decoration-color: #F5A824; text-underline-offset: 4px; }
  .markdown-content :global(img) { width: 100%; height: auto; border-radius: 4px; margin-block: 28px; }
- .markdown-content :global(table) { display: block; width: 100%; overflow-x: auto; margin-block: 28px; border: 1px solid #DCE0E5; border-radius: 4px; font-size: 14px; line-height: 1.6; }
+ .markdown-content :global(table) { display: table; width: 100%; margin-block: 28px; border: 1px solid #DCE0E5; border-radius: 4px; font-size: 14px; line-height: 1.6; }
  .markdown-content :global(th) { background: #1A1A2E; color: white; text-align: left; font-weight: 600; min-width: 130px; }
  .markdown-content :global(th),.markdown-content :global(td) { padding: 14px; border-bottom: 1px solid #DCE0E5; vertical-align: top; }
  .markdown-content :global(tr:nth-child(even)) { background: #F3F5F6; }
- @media(max-width:639px) { .blog-article { padding-block: 36px; } }
+ @media(max-width:639px) { .blog-article { padding-block: 36px; } .markdown-content :global(table) { display: block; overflow-x: auto; } }
 </style>

@@ -39,7 +39,7 @@
   .floor-prose ol { list-style: decimal; }
   .floor-prose li { margin-block: 12px; padding-left: 6px; }
   .floor-prose a { text-decoration: underline; text-underline-offset: 4px; }
-  .floor-prose table { display: block; width: 100%; overflow-x: auto; margin-block: 28px; border: 1px solid #DCE0E5; border-radius: 4px; font-size: 14px; line-height: 1.6; }
+  .floor-prose table { display: table; width: 100%; margin-block: 28px; border: 1px solid #DCE0E5; border-radius: 4px; font-size: 14px; line-height: 1.6; }
   .floor-prose th { background: #1A1A2E; color: white; text-align: left; font-weight: 600; min-width: 140px; }
   .floor-prose th,.floor-prose td { padding: 16px; border-bottom: 1px solid #DCE0E5; vertical-align: top; }
   .floor-prose tr:nth-child(even) { background: #F3F5F6; }
@@ -49,7 +49,7 @@
   .floor-applications li { display: flex; align-items: flex-start; gap: 12px; font-size: 16px; }
   .floor-applications svg { color: #F5A824; flex-shrink: 0; }
   @media(max-width: 1023px) { .floor-layout { grid-template-columns: 220px minmax(0,1fr); gap: 32px; } .floor-applications ul { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-  @media(max-width: 767px) { .floor-hero-content { padding-block: 24px 48px; } .breadcrumbs { margin-bottom: 32px; } .floor-layout { grid-template-columns: 1fr; gap: 40px; padding-block: 40px 52px; } .floor-layout aside { position: static; max-height: none; overflow: visible; padding: 0; } .floor-call { display: none; } .floor-contents { padding: 20px; } .floor-prose > p:first-child { font-size: 16px; } .floor-subtitle { font-size: 18px; } .floor-applications ul { grid-template-columns: 1fr; } }
+  @media(max-width: 767px) { .floor-hero-content { padding-block: 24px 48px; } .breadcrumbs { margin-bottom: 32px; } .floor-layout { grid-template-columns: 1fr; gap: 40px; padding-block: 40px 52px; } .floor-layout aside { position: static; max-height: none; overflow: visible; padding: 0; } .floor-call { display: none; } .floor-contents { padding: 20px; } .floor-prose > p:first-child { font-size: 16px; } .floor-subtitle { font-size: 18px; } .floor-prose table { display: block; overflow-x: auto; } .floor-applications ul { grid-template-columns: 1fr; } }
 
 .floor-layout.no-sidebar { display: block; max-width: 1040px; }
 .application-benefit { background: #1A1A2E; color: white; border-top: 1px solid rgb(255 255 255 / .18); padding-block: 24px; }
