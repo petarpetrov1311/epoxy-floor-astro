@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { floorRegistry, floorRelated } from './content-fixtures.mjs';
-import { mediaFor } from '../src/lib/floor-media.mjs';
-import { SITE } from '../src/lib/floor-seo.mjs';
-import { PRICES_CONFIRMED } from '../src/lib/floor-pricing.mjs';
+import { mediaFor } from '../src/lib/media.mjs';
+import { SITE } from '../src/lib/seo.mjs';
+import { PRICES_CONFIRMED } from '../src/lib/pricing.mjs';
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const home = readFileSync('dist/index.html','utf8');
 const applications = floorRegistry.filter(entry => entry.data.type === 'application');
@@ -34,7 +34,7 @@ for (const entry of applications) {
  assert.equal(html.includes('id="related"'), related.length > 0);
  for(const target of related) assert(html.includes(`href="${target.url}"`) && existsSync(`dist${target.url}/index.html`));
  const nodes = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
- assert.equal(nodes.find(node => node['@type'] === 'Service').serviceType, entry.data.serviceType);
+ assert.equal(nodes.find(node => node['@type'] === 'Service').serviceType, entry.data.keyword);
  assert.equal(nodes.find(node => node['@type'] === 'FAQPage').mainEntity.length, entry.data.faqs.length);
  if(!PRICES_CONFIRMED) assert(!nodes.some(node => node.offers) && !html.includes('Ориентировъчни цени'));
  if(entry.id === 'applications/igrishta') assert(!html.includes('aria-label="На тази страница"'));

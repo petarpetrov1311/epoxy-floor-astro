@@ -6,7 +6,8 @@ import { ArrowLeft } from 'lucide-react';
 import ServiceFaq from '../components/service/ServiceFaq.astro';
 import ServiceRelated from '../components/service/ServiceRelated.astro';
 import ServiceActions from '../components/service/ServiceActions.astro';
-import { buildSeo, SITE_CFG } from '../lib/floor-seo.mjs';
+import { SITE_CFG } from '../lib/seo.mjs';
+import { seoForUrl } from '../lib/site-seo.mjs';
 import { getCollection } from 'astro:content';
 import { dateISO, dateLabel } from '../lib/blog-content.mjs';
 import '../styles/home.css';
@@ -21,7 +22,7 @@ const excerpt = entry ? metadata.description : metadata.excerpt;
 const category = entry?.category || metadata.category;
 const readTime = entry?.readTime || metadata.readTime;
 const hasArticleHero = Boolean(image && excerpt) || Boolean(entry);
-const seo = entry ? buildSeo('blog', metadata, entry.url, { pageId: entry.id, hero: entry.image }) : undefined;
+const seo = entry ? await seoForUrl(entry.url, metadata, { ctx: { hero: entry.image } }) : undefined;
 const relatedSources = [...await getCollection('nastilki'), ...await getCollection('applications'), ...await getCollection('pages'), ...await getCollection('blog')];
 const related = (metadata.related || []).map((id) => {
   const [collection, entryId] = id.split('/');

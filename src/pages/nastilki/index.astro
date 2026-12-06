@@ -4,12 +4,14 @@ import Navbar from '../../components/landing/Navbar.astro';
 import Footer from '../../components/landing/Footer.astro';
 import { getCollection } from 'astro:content';
 import { ArrowRight } from 'lucide-react';
+import { buildSeo } from '../../lib/seo.mjs';
 import '../../styles/home.css';
 const [floors, applications] = await Promise.all([getCollection('nastilki'), getCollection('applications')]);
+const seo = buildSeo('hub', { title: 'Подови настилки', seoTitle: 'Подови настилки — системи и приложения | EPOXY FLOORS', description: 'Изберете подова система по вид настилка или по приложение: епоксидни, полиуретанови, PU-цимент, декоративни, ESD, хидроизолации и мортел.' }, '/nastilki');
 const systemLinks = floors.sort((a, b) => a.data.navOrder - b.data.navOrder).map(({ data }) => ({ label: data.navLabel || data.title, href: `/nastilki/${data.slug}` }));
 const applicationLinks = applications.sort((a, b) => (a.data.navLabel || a.data.title).localeCompare(b.data.navLabel || b.data.title, 'bg')).map(({ data }) => ({ label: data.navLabel || data.title, href: `/nastilki/${data.slug}` }));
 ---
-<Layout title="Подови настилки — системи и приложения | EPOXY FLOORS" description="Изберете подова система по вид настилка или по приложение: епоксидни, полиуретанови, PU-цимент, декоративни, ESD, хидроизолации и мортел.">
+<Layout title={seo.title} description={seo.description} seo={seo}>
 <Navbar /><main><header class="hub-hero"><div class="home-container"><h1>Подови настилки</h1><div class="hero-actions"><a href="#vid" class="home-button">По вид настилка</a><a href="#prilozhenie" class="home-button secondary">По приложение</a></div></div></header>{[{ id: 'vid', title: 'По вид настилка', links: systemLinks }, { id: 'prilozhenie', title: 'По приложение', links: applicationLinks }].map(group => <section id={group.id} class="home-section"><div class="home-container"><h2>{group.title}</h2><div class="heading-rule"></div><div class="hub-links">{group.links.map(link => <a href={link.href}>{link.label}<ArrowRight size={20} aria-hidden="true" /></a>)}</div></div></section>)}</main><Footer />
 </Layout>
 <style>

@@ -3,15 +3,153 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/landing/Navbar.astro';
 import Footer from '../components/landing/Footer.astro';
 import QuoteForm from '../components/landing/QuoteForm.jsx';
-import { SITE_CFG } from '../lib/floor-seo.mjs';
+import ConsentMap from '../components/consent/ConsentMap.astro';
+import { SITE_CFG } from '../lib/seo.mjs';
+import { seoForUrl } from '../lib/site-seo.mjs';
 import '../styles/home.css';
 const company = SITE_CFG.organization;
 import { getCollection } from 'astro:content';
 const [applicationEntries, floorEntries] = await Promise.all([getCollection('applications'), getCollection('nastilki')]);
+const seo = await seoForUrl('/kontakti');
 const applications = applicationEntries.map(entry => ({ id: entry.id, label: entry.data.navLabel })).sort((a,b) => a.label.localeCompare(b.label, 'bg'));
 const systems = floorEntries.sort((a,b) => a.data.navOrder - b.data.navOrder).map(entry => ({ id: entry.id, label: entry.data.navLabel }));
+const addressQuery = [company.address.streetAddress, company.address.postalCode, company.address.addressLocality, 'България'].filter(Boolean).join(', ');
+const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(addressQuery)}&output=embed&hl=bg&z=16`;
+const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressQuery)}`;
 ---
-<Layout title="Контакти и заявка за оферта | EPOXY FLOORS" description="Свържете се с EPOXY FLOORS за безплатен оглед и индивидуална оферта за подова настилка.">
-<Navbar /><main class="home-section"><div class="home-container faq-container"><h1 class="text-4xl font-bold">Контакти</h1><div class="heading-rule"></div><div class="contact-links"><a href={`tel:${company.telephone}`}>+359 898 512 776</a><a href={`mailto:${company.email}`}>{company.email}</a><p>{company.address.addressLocality}, {company.address.streetAddress}</p><p>{company.openingHoursText}</p></div><section id="forma"><h2>Заявка за оферта</h2><div class="heading-rule"></div><QuoteForm systems={systems} applications={applications} client:load /></section></div></main><Footer />
+<Layout title={seo.title} description={seo.description} seo={seo}>
+<Navbar />
+<main class="home-section">
+  <div class="home-container faq-container">
+    <h1 class="text-4xl font-bold">Контакти</h1>
+    <div class="heading-rule"></div>
+    <p class="contact-intro">Изберете удобен за Вас канал и ни потърсете. Очакваме Ви!</p>
+
+    <div class="contact-grid">
+      <div class="contact-details">
+        <div>
+          <h2>Телефон и имейл</h2>
+          <div class="contact-links">
+            <a href={`tel:${company.telephone}`}>+359 898 512 776</a>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+          </div>
+        </div>
+        <div>
+          <h2>Офис</h2>
+          <address class="contact-address">
+            {company.address.streetAddress}<br />
+            {company.address.postalCode} {company.address.addressLocality}
+          </address>
+        </div>
+        <div>
+          <h2>Адрес за кореспонденция</h2>
+          <p>{company.correspondenceAddress}</p>
+        </div>
+        <div>
+          <h2>Работно време</h2>
+          <p>{company.openingHoursText}</p>
+        </div>
+        <a class="contact-map-link" href={mapHref} target="_blank" rel="noopener noreferrer">Отворете в Google Maps →</a>
+      </div>
+
+      <ConsentMap
+        src={mapSrc}
+        href={mapHref}
+        title={`Карта до офиса на ${company.name} в ${company.address.addressLocality}`}
+        className="contact-map"
+      />
+    </div>
+
+    <section id="forma">
+      <h2>Заявка за оферта</h2>
+      <div class="heading-rule"></div>
+      <QuoteForm systems={systems} applications={applications} client:load />
+    </section>
+  </div>
+</main>
+<Footer />
 </Layout>
-<style>.contact-links { display: grid; gap: 12px; margin-bottom: 48px; }.contact-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }</style>
+
+<style>
+  .contact-intro {
+    max-width: 65ch;
+    margin-bottom: 32px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: stretch;
+    margin-bottom: 56px;
+  }
+
+  .contact-details {
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    padding: 28px;
+    border: 1px solid #dce0e5;
+    border-radius: 6px;
+    background: #f3f5f6;
+  }
+
+  .contact-details h2 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .contact-details p,
+  .contact-address {
+    margin: 0;
+    font-size: 15px;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .contact-links {
+    display: grid;
+    gap: 12px;
+  }
+
+  .contact-links a,
+  .contact-map-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #1a1a2e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .contact-links a:hover,
+  .contact-map-link:hover {
+    color: #b16f00;
+  }
+
+  .contact-map-link {
+    justify-self: start;
+    padding-inline: 16px;
+    border-radius: 4px;
+    background: #f5a824;
+    text-decoration: none;
+  }
+
+  .contact-map-link:hover {
+    background: #e79a15;
+    color: #1a1a2e;
+  }
+
+  .contact-map {
+    min-height: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

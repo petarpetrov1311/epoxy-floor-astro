@@ -3,11 +3,11 @@ import Navbar from '../landing/Navbar.astro';
 import Footer from '../landing/Footer.astro';
 import Layout from '../../layouts/Layout.astro';
 import '../../styles/home.css';
-import { buildSeo } from '../../lib/floor-seo.mjs';
+import { seoForUrl } from '../../lib/site-seo.mjs';
 
 const { project } = Astro.props;
 const { data } = project;
-const seo = buildSeo('project', data, project.url);
+const seo = await seoForUrl(project.url, data);
 const missing = (value) => value == null || value === '' ? 'Липсва' : value;
 const technical = [
   ['Обект', data.obekt],

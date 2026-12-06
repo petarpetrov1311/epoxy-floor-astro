@@ -1,0 +1,164 @@
+---
+import { MapPin, ExternalLink } from 'lucide-react';
+
+const {
+  src,
+  title = 'Карта',
+  href,
+  className = '',
+} = Astro.props;
+---
+<div class={`consent-map ${className}`.trim()} data-consent-map data-map-src={src} data-map-title={title}>
+  <div class="consent-map-placeholder" data-map-placeholder>
+    <MapPin size={34} aria-hidden="true" />
+    <p>
+      Картата се зарежда от Google Maps. Ако я покажете, Google може да постави свои бисквитки
+      и да получи IP адреса ви. <a href="/politika-za-biskvitki">Политика за бисквитки</a>.
+    </p>
+    <button type="button" class="consent-map-button" data-map-load>Покажи картата</button>
+    {href && (
+      <a class="consent-map-link" href={href} target="_blank" rel="noopener noreferrer">
+        Отворете в Google Maps <ExternalLink size={15} aria-hidden="true" />
+      </a>
+    )}
+  </div>
+  <div class="consent-map-frame" data-map-frame></div>
+</div>
+
+<style>
+  .consent-map {
+    position: relative;
+    min-height: 340px;
+    overflow: hidden;
+    border: 1px solid #dce0e5;
+    border-radius: 6px;
+    background:
+      linear-gradient(135deg, rgb(26 26 46 / 0.04), rgb(245 168 36 / 0.1)),
+      #f3f5f6;
+  }
+
+  .consent-map-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    min-height: 340px;
+    padding: 28px;
+    color: #1a1a2e;
+  }
+
+  .consent-map-placeholder > svg {
+    color: #f5a824;
+  }
+
+  .consent-map-placeholder p {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #59616a;
+  }
+
+  .consent-map-placeholder a {
+    color: #1a1a2e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .consent-map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #f5a824;
+    border-radius: 4px;
+    background: #f5a824;
+    color: #1a1a2e;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .consent-map-button:hover {
+    background: #e79a15;
+    border-color: #e79a15;
+  }
+
+  .consent-map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .consent-map-frame {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+
+  .consent-map.is-loaded .consent-map-placeholder {
+    display: none;
+  }
+
+  .consent-map.is-loaded .consent-map-frame {
+    display: block;
+  }
+
+  .consent-map-frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
+  }
+</style>
+
+<script>
+  const maps = [...document.querySelectorAll<HTMLElement>('[data-consent-map]')];
+
+  function externalAllowed() {
+    return Boolean((window as any).__EFL_CONSENT__?.external);
+  }
+
+  function load(map: HTMLElement) {
+    if (map.dataset.loaded === 'true') return;
+    const frame = map.querySelector<HTMLElement>('[data-map-frame]');
+    const src = map.dataset.mapSrc;
+    if (!frame || !src) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = src;
+    iframe.title = map.dataset.mapTitle || 'Карта';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
+    map.classList.add('is-loaded');
+    map.dataset.loaded = 'true';
+  }
+
+  function unload(map: HTMLElement) {
+    if (map.dataset.loaded !== 'true') return;
+    map.querySelector('[data-map-frame]')?.replaceChildren();
+    map.classList.remove('is-loaded');
+    map.dataset.loaded = 'false';
+  }
+
+  for (const map of maps) {
+    map.querySelector('[data-map-load]')?.addEventListener('click', () => load(map));
+    if (externalAllowed()) load(map);
+  }
+
+  document.addEventListener('efl:consent', (event) => {
+    const external = Boolean((event as CustomEvent<{ external?: boolean }>).detail?.external);
+    for (const map of maps) {
+      if (external) load(map);
+      else unload(map);
+    }
+  });
+</script>

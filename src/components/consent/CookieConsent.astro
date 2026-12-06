@@ -1,0 +1,655 @@
+---
+import { CONSENT_COOKIE, CONSENT_VERSION, CONSENT_MAX_AGE, GA_MEASUREMENT_ID } from '../../lib/consent.mjs';
+---
+<div
+  class="cc-root"
+  data-cookie-consent
+  data-cookie-name={CONSENT_COOKIE}
+  data-cookie-version={CONSENT_VERSION}
+  data-cookie-max-age={CONSENT_MAX_AGE}
+  data-ga-id={GA_MEASUREMENT_ID}
+  hidden
+>
+  <section
+    class="cc-banner"
+    data-cc-banner
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="cc-title"
+    aria-describedby="cc-description"
+    tabindex="-1"
+  >
+    <div class="cc-banner-copy">
+      <h2 id="cc-title">Използваме бисквитки</h2>
+      <p id="cc-description">
+        Строго необходимите бисквитки са нужни, за да работи сайтът. С ваше съгласие използваме
+        аналитични бисквитки (Google Analytics) и зареждаме картата на Google Maps.
+        <a href="/politika-za-biskvitki">Политика за бисквитки</a> и
+        <a href="/privacy-policy">Политика за поверителност</a>.
+      </p>
+    </div>
+    <div class="cc-banner-actions">
+      <button type="button" class="cc-button cc-button-primary" data-cc-accept>Приемам всички</button>
+      <button type="button" class="cc-button cc-button-secondary" data-cc-reject>Само необходими</button>
+      <button type="button" class="cc-text-button" data-cc-settings>Настройки</button>
+    </div>
+  </section>
+
+  <dialog class="cc-dialog" data-cc-dialog aria-labelledby="cc-settings-title">
+    <div class="cc-dialog-card">
+      <div class="cc-dialog-head">
+        <h2 id="cc-settings-title">Настройки на бисквитките</h2>
+        <button type="button" class="cc-close" data-cc-close aria-label="Затвори настройките">×</button>
+      </div>
+      <p class="cc-dialog-intro">
+        Изберете кои бисквитки да приемете. Строго необходимите не могат да бъдат изключени,
+        защото без тях сайтът и формата не работят.
+      </p>
+
+      <div class="cc-option">
+        <div>
+          <h3>Строго необходими</h3>
+          <p>Помнят избора ви в този банер. Не изискват съгласие.</p>
+        </div>
+        <label class="cc-switch">
+          <input type="checkbox" checked disabled aria-label="Строго необходими бисквитки" />
+          <span>Винаги активни</span>
+        </label>
+      </div>
+
+      <div class="cc-option">
+        <div>
+          <h3>Аналитични</h3>
+          <p>Google Analytics ни помага да разберем кои страници се четат и откъде идват посетителите.</p>
+        </div>
+        <label class="cc-switch">
+          <input type="checkbox" data-cc-analytics aria-label="Аналитични бисквитки" />
+          <span>Разреши</span>
+        </label>
+      </div>
+
+      <div class="cc-option">
+        <div>
+          <h3>Външно съдържание</h3>
+          <p>Картата на Google Maps се зарежда само след съгласие или след натискане на „Покажи картата“.</p>
+        </div>
+        <label class="cc-switch">
+          <input type="checkbox" data-cc-external aria-label="Външно съдържание" />
+          <span>Разреши</span>
+        </label>
+      </div>
+
+      <div class="cc-dialog-actions">
+        <button type="button" class="cc-button cc-button-primary" data-cc-save>Запази избора</button>
+        <button type="button" class="cc-button cc-button-secondary" data-cc-reject>Само необходими</button>
+        <button type="button" class="cc-button cc-button-secondary" data-cc-accept-all>Приемам всички</button>
+      </div>
+      <p class="cc-note">
+        Можете да промените избора си по всяко време от „Настройки на бисквитките“ в долната част на сайта.
+      </p>
+    </div>
+  </dialog>
+</div>
+
+<style>
+  .cc-root[hidden] {
+    display: none;
+  }
+
+  .cc-root {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 1000;
+    padding: 16px;
+    pointer-events: none;
+    font-family: var(--font-inter, Inter, system-ui, sans-serif);
+  }
+
+  .cc-banner {
+    width: min(100%, 560px);
+    margin-left: auto;
+    padding: 22px;
+    border: 1px solid #dce0e5;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f262e;
+    box-shadow: 0 18px 48px rgb(26 26 46 / 0.18);
+    pointer-events: auto;
+  }
+
+  .cc-banner:focus {
+    outline: 2px solid #f5a824;
+    outline-offset: 3px;
+  }
+
+  .cc-banner-copy h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .cc-banner-copy p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cc-banner-copy a {
+    color: #1a1a2e;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cc-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .cc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  }
+
+  .cc-button-primary {
+    background: #f5a824;
+    color: #1a1a2e;
+  }
+
+  .cc-button-primary:hover {
+    background: #e79a15;
+  }
+
+  .cc-button-secondary {
+    border-color: #1a1a2e;
+    background: #fff;
+    color: #1a1a2e;
+  }
+
+  .cc-button-secondary:hover {
+    background: #f3f5f6;
+  }
+
+  .cc-text-button {
+    min-height: 44px;
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    color: #1a1a2e;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .cc-text-button:hover {
+    color: #b16f00;
+  }
+
+  .cc-dialog {
+    width: min(100%, 620px);
+    max-height: min(88dvh, 760px);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f262e;
+    box-shadow: 0 24px 80px rgb(26 26 46 / 0.3);
+    overflow: hidden;
+    pointer-events: auto;
+  }
+
+  .cc-dialog::backdrop {
+    background: rgb(26 26 46 / 0.62);
+  }
+
+  .cc-dialog-card {
+    max-height: inherit;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .cc-dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .cc-dialog-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .cc-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border: 1px solid #dce0e5;
+    border-radius: 4px;
+    background: #fff;
+    color: #1a1a2e;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .cc-close:hover {
+    background: #f3f5f6;
+  }
+
+  .cc-dialog-intro {
+    margin: 14px 0 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .cc-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: start;
+    padding: 16px 0;
+    border-top: 1px solid #dce0e5;
+  }
+
+  .cc-option h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .cc-option p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #59616a;
+  }
+
+  .cc-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .cc-switch input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: #f5a824;
+    cursor: pointer;
+  }
+
+  .cc-switch input:disabled {
+    cursor: default;
+  }
+
+  .cc-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid #dce0e5;
+  }
+
+  .cc-note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #59616a;
+  }
+
+  @media (max-width: 639px) {
+    .cc-root {
+      padding: 0;
+    }
+
+    .cc-banner {
+      width: 100%;
+      border-right: 0;
+      border-bottom: 0;
+      border-left: 0;
+      border-radius: 8px 8px 0 0;
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .cc-banner-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cc-button {
+      width: 100%;
+    }
+
+    .cc-text-button {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+
+    .cc-dialog {
+      width: calc(100% - 24px);
+      max-height: calc(100dvh - 24px);
+    }
+
+    .cc-dialog-card {
+      padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+    }
+
+    .cc-option {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cc-button {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cookie-consent]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const name = root.dataset.cookieName || 'efl_consent';
+    const version = Number(root.dataset.cookieVersion || '1');
+    const maxAge = Number(root.dataset.cookieMaxAge || String(60 * 60 * 24 * 365));
+    const gaId = root.dataset.gaId || '';
+    const banner = root.querySelector<HTMLElement>('[data-cc-banner]')!;
+    const dialog = root.querySelector<HTMLDialogElement>('[data-cc-dialog]')!;
+    const analyticsInput = root.querySelector<HTMLInputElement>('[data-cc-analytics]')!;
+    const externalInput = root.querySelector<HTMLInputElement>('[data-cc-external]')!;
+    let lastTrigger: HTMLElement | null = null;
+
+    type ConsentState = { v: number; analytics: boolean; external: boolean; ts: string | null };
+
+    function cookieValue(): string | null {
+      const match = document.cookie.match(new RegExp('(?:^|; )' + escapeRegExp(name) + '=([^;]*)'));
+      return match ? match[1] : null;
+    }
+
+    function escapeRegExp(value: string) {
+      return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function normalise(value: unknown): ConsentState | null {
+      if (!value || typeof value !== 'object') return null;
+      const data = value as Record<string, unknown>;
+      if (Number(data.v) !== version) return null;
+      return {
+        v: version,
+        analytics: data.analytics === true,
+        external: data.external === true,
+        ts: typeof data.ts === 'string' ? data.ts : null,
+      };
+    }
+
+    function current(): ConsentState | null {
+      const fromHead = normalise((window as any).__EFL_CONSENT__);
+      if (fromHead) return fromHead;
+      const raw = cookieValue();
+      if (!raw) return null;
+      try {
+        return normalise(JSON.parse(decodeURIComponent(raw)));
+      } catch {
+        return null;
+      }
+    }
+
+    function writeCookie(state: ConsentState) {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      const value = encodeURIComponent(JSON.stringify(state));
+      document.cookie = `${name}=${value}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`;
+    }
+
+    function setSignals(granted: boolean) {
+      if (gaId) {
+        (window as any)[`ga-disable-${gaId}`] = !granted;
+      }
+      const gtag = (window as any).gtag;
+      if (typeof gtag !== 'function') return;
+      gtag('consent', 'update', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: granted ? 'granted' : 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+    }
+
+    function deleteCookie(cookieName: string) {
+      const hosts = [''];
+      const hostname = location.hostname;
+      if (hostname.includes('.')) {
+        hosts.push(hostname, '.' + hostname);
+        const base = hostname.replace(/^www\./, '');
+        if (base !== hostname) hosts.push('.' + base);
+      }
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      for (const domain of new Set(hosts)) {
+        document.cookie = `${cookieName}=; Max-Age=0; Path=/; SameSite=Lax${secure}${domain ? `; Domain=${domain}` : ''}`;
+      }
+    }
+
+    function deleteGaCookies() {
+      const names = document.cookie
+        .split(';')
+        .map((part) => part.trim().split('=')[0])
+        .filter((cookieName) => cookieName === '_ga' || cookieName.startsWith('_ga_') || cookieName === '_gid');
+      for (const cookieName of names) deleteCookie(cookieName);
+    }
+
+    function loadGa() {
+      if (!gaId || (window as any).__EFL_GA_LOADED__) return;
+      (window as any).__EFL_GA_LOADED__ = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      script.onerror = () => {
+        script.remove();
+        (window as any).__EFL_GA_LOADED__ = false;
+      };
+      document.head.appendChild(script);
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') {
+        gtag('js', new Date());
+        gtag('config', gaId, {
+          cookie_flags: 'SameSite=Lax;Secure',
+          send_page_view: true,
+        });
+      }
+    }
+
+    function publish(state: ConsentState) {
+      (window as any).__EFL_CONSENT__ = state;
+      setSignals(state.analytics);
+      if (state.analytics) loadGa();
+      else deleteGaCookies();
+      document.dispatchEvent(new CustomEvent('efl:consent', { detail: state }));
+    }
+
+    function apply(state: ConsentState, persist: boolean) {
+      if (persist) {
+        try {
+          writeCookie(state);
+        } catch {
+          // If cookies are blocked, keep the in-memory choice for this page.
+        }
+      }
+      publish(state);
+    }
+
+    function showBanner() {
+      root.hidden = false;
+      banner.hidden = false;
+      if (dialog.open) dialog.close();
+      requestAnimationFrame(() => banner.focus({ preventScroll: true }));
+    }
+
+    function showSettings() {
+      root.hidden = false;
+      banner.hidden = true;
+      const state = current();
+      analyticsInput.checked = state?.analytics === true;
+      externalInput.checked = state?.external === true;
+      if (!dialog.open) dialog.showModal();
+    }
+
+    function hideAll() {
+      if (dialog.open) dialog.close();
+      root.hidden = true;
+      if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
+    }
+
+    function closeSettings() {
+      if (dialog.open) dialog.close();
+      if (current()) hideAll();
+      else showBanner();
+    }
+
+    function save(analytics: boolean, external: boolean) {
+      apply({ v: version, analytics, external, ts: new Date().toISOString() }, true);
+      hideAll();
+    }
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      if (!target) return;
+      if (target.closest('[data-cc-accept]') || target.closest('[data-cc-accept-all]')) {
+        save(true, true);
+      } else if (target.closest('[data-cc-reject]')) {
+        save(false, false);
+      } else if (target.closest('[data-cc-settings]')) {
+        showSettings();
+      } else if (target.closest('[data-cc-save]')) {
+        save(analyticsInput.checked, externalInput.checked);
+      } else if (target.closest('[data-cc-close]')) {
+        closeSettings();
+      }
+    });
+
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeSettings();
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeSettings();
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const trigger = target?.closest<HTMLElement>('[data-cookie-settings]');
+      if (!trigger) return;
+      event.preventDefault();
+      lastTrigger = trigger;
+      showSettings();
+    });
+
+    (window as any).EflConsent = {
+      get() {
+        const state = current();
+        return {
+          decided: Boolean(state),
+          analytics: state?.analytics === true,
+          external: state?.external === true,
+          timestamp: state?.ts || null,
+        };
+      },
+      open: showSettings,
+      close: closeSettings,
+      onChange(callback: (state: unknown) => void) {
+        document.addEventListener('efl:consent', (event) => callback((event as CustomEvent).detail));
+      },
+    };
+
+    (window as any).eflTrack = (eventName: string, params?: Record<string, unknown>) => {
+      if (!current()?.analytics) return;
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') {
+        gtag('event', eventName, params || {});
+      } else {
+        const dataLayer = ((window as any).dataLayer = (window as any).dataLayer || []);
+        dataLayer.push({ event: eventName, ...(params || {}) });
+      }
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Element | null;
+      const link = target?.closest<HTMLAnchorElement>('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      const explicitEvent = link.dataset.event;
+      if (explicitEvent === 'phone_click') {
+        (window as any).eflTrack?.('phone_click', { link_type: 'phone' });
+        return;
+      }
+      if (explicitEvent === 'form_open') {
+        try {
+          const url = new URL(link.href, location.href);
+          (window as any).eflTrack?.('form_open', { form_location: `${url.pathname}${url.hash}` });
+        } catch {
+          // Ignore malformed links.
+        }
+        return;
+      }
+      if (href.startsWith('tel:')) {
+        (window as any).eflTrack?.('phone_click', { link_type: 'phone' });
+      } else if (href.startsWith('mailto:')) {
+        (window as any).eflTrack?.('email_click', { link_type: 'email' });
+      } else {
+        try {
+          const url = new URL(link.href, location.href);
+          if ((url.pathname === '/kontakti' && url.hash === '#forma') || (url.pathname === '/' && url.hash === '#contact')) {
+            (window as any).eflTrack?.('form_open', { form_location: `${url.pathname}${url.hash}` });
+          }
+        } catch {
+          // Ignore malformed links.
+        }
+      }
+    });
+
+    const stored = current();
+    if (stored) {
+      publish(stored);
+      root.hidden = true;
+    } else {
+      deleteGaCookies();
+      setSignals(false);
+      showBanner();
+    }
+  }
+</script>

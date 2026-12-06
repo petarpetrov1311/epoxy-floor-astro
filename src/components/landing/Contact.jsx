@@ -53,22 +53,26 @@ export default function Contact({ children }) {
                   </div>
                   <div>
                     <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">Местоположение</p>
-                    <p className="font-semibold text-foreground">България</p>
+                    <p className="font-semibold text-foreground">гр. Шумен</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="h-52 overflow-hidden rounded-lg border border-border shadow-sm">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d187452.6168660093!2d23.186118850000002!3d42.6976665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40aa8682cb317bf5%3A0x400a01269bf5e60!2sSofia%2C%20Bulgaria!5e0!3m2!1sen!2sus!4v1697558700000"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen=""
-                loading="lazy"
-                title="Карта"
-              />
+            <div className="flex h-52 flex-col items-center justify-center gap-3 rounded-lg border border-border bg-muted/40 p-6 text-center shadow-sm">
+              <MapPin className="h-7 w-7 text-primary" aria-hidden="true" />
+              <p className="max-w-xs text-sm text-muted-foreground">
+                Картата се зарежда от Google Maps само след съгласие или след натискане на
+                „Покажи картата“ на страница „Контакти“.
+              </p>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=EPOXY+FLOORS+%D0%A8%D1%83%D0%BC%D0%B5%D0%BD"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+              >
+                Отворете в Google Maps
+              </a>
             </div>
           </div>
 

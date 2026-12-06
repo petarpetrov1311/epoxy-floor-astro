@@ -8,9 +8,10 @@ import ServiceContents from './ServiceContents.astro';
 import ServiceFaq from './ServiceFaq.astro';
 import ServiceRelated from './ServiceRelated.astro';
 import ServiceActions from './ServiceActions.astro';
-import { mediaFor } from '../../lib/floor-media.mjs';
-import { buildSeo, SITE_CFG } from '../../lib/floor-seo.mjs';
-import { PRICES_CONFIRMED, priceSentence, pricesFor, priceText, vatText } from '../../lib/floor-pricing.mjs';
+import { mediaFor } from '../../lib/media.mjs';
+import { SITE_CFG } from '../../lib/seo.mjs';
+import { seoForUrl } from '../../lib/site-seo.mjs';
+import { PRICES_CONFIRMED, priceSentence, pricesFor, priceText, vatText } from '../../lib/pricing.mjs';
 import { getCollection } from 'astro:content';
 import '../../styles/home.css';
 import '../../styles/service-page.css';
@@ -38,7 +39,7 @@ const showContents = !isApplication || mainHeadings.length >= 3;
 const phone = 'tel:' + SITE_CFG.organization.telephone;
 const parameter = isApplication ? 'prilozhenie' : 'sistema';
 const quote = `/kontakti?${parameter}=${encodeURIComponent(entry.id.split('/')[1])}#forma`;
-const seo = buildSeo(isApplication ? 'application' : 'nastilka', page, entry.url, { pageId: entry.id });
+const seo = await seoForUrl(entry.url);
 ---
 <Layout title={page.seoTitle} description={page.description} seo={seo}>
   <Navbar />

@@ -2,10 +2,12 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/landing/Navbar.astro';
 import Footer from '../components/landing/Footer.astro';
+import LegalFooter from '../components/legal/LegalFooter.astro';
 import { ArrowRight, ChevronDown, Phone } from 'lucide-react';
-import { PRICING, PRICES_CONFIRMED, priceText, vatText } from '../lib/floor-pricing.mjs';
+import { PRICING, PRICES_CONFIRMED, priceText, vatText } from '../lib/pricing.mjs';
 import '../styles/home.css';
 import { getCollection, render } from 'astro:content';
+import { seoForUrl, relatedLinks } from '../lib/site-seo.mjs';
 export async function getStaticPaths() {
   const pageEntries = await getCollection('pages', ({ id }) => id !== 'home');
   const legalEntries = await getCollection('legal');
@@ -17,7 +19,9 @@ export async function getStaticPaths() {
 const { entry, legal = false } = Astro.props;
 const { Content, headings: collectionHeadings } = await render(entry);
 const page = entry.data;
-const title = page.seoTitle || page.title;
+const pageUrl = legal ? `/${entry.id}` : `/${page.slug}`;
+const seo = await seoForUrl(pageUrl, page, { data: { noindex: legal || page.noindex } });
+const title = seo.title;
 const pagePrices = page.slug === 'tsena-nastilki' && PRICES_CONFIRMED
   ? PRICING.items.filter((price: any) => price.pages.includes('pages/tsena-nastilki'))
   : [];
@@ -28,15 +32,9 @@ const images: Record<string, string> = {
   'tehnologia-i-materiali': '/images/projects/oborudvane2.jpg',
   'sravneniya': '/images/projects/parking.jpg',
 };
-const pageEntries = await getCollection('pages');
-const related = (page.related || []).flatMap((reference: string) => {
-  const target: any = pageEntries.find((candidate: any) => `pages/${candidate.id}` === reference);
-  if (target) return [{ title: target.data.title, href: `/${target.data.slug}` }];
-  if (reference === 'nastilki/epoksidni') return [{ title: 'Епоксидни подови настилки', href: '/nastilki/epoksidni' }];
-  return [];
-});
+const related = (await relatedLinks(page.related || [])).map(({ url, title }) => ({ title, href: url }));
 ---
-<Layout title={title} description={page.description} robots={legal ? 'noindex, follow' : undefined}>
+<Layout title={title} description={seo.description} seo={seo}>
   {!legal && <Navbar />}
   <main>
     <header class="document-hero">
@@ -55,7 +53,7 @@ const related = (page.related || []).flatMap((reference: string) => {
     {page.faqs?.length > 0 && <section id="faq" class="home-section problem-section"><div class="home-container faq-container"><h2>Често задавани въпроси</h2><div class="heading-rule"></div>{page.faqs.map((faq: any) => <details class="home-faq"><summary>{faq.q}<ChevronDown size={20} aria-hidden="true" /></summary><p>{faq.a}</p></details>)}</div></section>}
     {related.length > 0 && <section class="home-section"><div class="home-container"><h2>Свързани страници</h2><div class="heading-rule"></div><div class="document-related">{related.map((entry: any) => <a href={entry.href}>{entry.title}<ArrowRight size={20} aria-hidden="true" /></a>)}</div></div></section>}
   </main>
-  {!legal && <Footer />}
+  {legal ? <LegalFooter /> : <Footer />}
 </Layout>
 <style>
   .document-hero { position: relative; isolation: isolate; background: #1A1A2E; color: white; }

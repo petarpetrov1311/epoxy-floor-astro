@@ -5,6 +5,526 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/floors",
+      "destination": "/nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/",
+      "destination": "/nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/manufacture",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/manufacture/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/%D0%BC%D0%B5%D1%81%D0%BE%D0%BF%D1%80%D0%B5%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%BD%D0%B0-%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%88%D0%BB%D0%B5%D0%BD%D0%BE%D1%81%D1%82",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/%D0%BC%D0%B5%D1%81%D0%BE%D0%BF%D1%80%D0%B5%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%BD%D0%B0-%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%88%D0%BB%D0%B5%D0%BD%D0%BE%D1%81%D1%82/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/%D0%BC%D0%BB%D0%B5%D0%BA%D0%BE%D0%BF%D1%80%D0%B5%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%BD%D0%B0-%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%88%D0%BB%D0%B5%D0%BD%D0%BE%D1%81%D1%82",
+      "destination": "/nastilki/mandri-i-klanitsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/%D0%BC%D0%BB%D0%B5%D0%BA%D0%BE%D0%BF%D1%80%D0%B5%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%BD%D0%B0-%D0%BF%D1%80%D0%BE%D0%BC%D0%B8%D1%88%D0%BB%D0%B5%D0%BD%D0%BE%D1%81%D1%82/",
+      "destination": "/nastilki/mandri-i-klanitsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/%D1%85%D0%BB%D0%B5%D0%B1%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%BE-%D0%B8-%D1%81%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%BE",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/%D1%85%D0%BB%D0%B5%D0%B1%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%BE-%D0%B8-%D1%81%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%BE/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/other-manufacture",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/food-industry/other-manufacture/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/parking-lots",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/parking-lots/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/%D1%82%D0%B5%D1%80%D0%B0%D1%81%D0%B8-%D0%B8-%D1%85%D0%B8%D0%B4%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D0%BB%D0%B0%D1%86%D0%B8%D0%B8",
+      "destination": "/nastilki/terasi-i-ploski-pokrivi",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/%D1%82%D0%B5%D1%80%D0%B0%D1%81%D0%B8-%D0%B8-%D1%85%D0%B8%D0%B4%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D0%BB%D0%B0%D1%86%D0%B8%D0%B8/",
+      "destination": "/nastilki/terasi-i-ploski-pokrivi",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/decorative",
+      "destination": "/nastilki/dekorativni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/floors/decorative/",
+      "destination": "/nastilki/dekorativni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us-3",
+      "destination": "/za-nas",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us-3/",
+      "destination": "/za-nas",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/kontakti",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/kontakti",
+      "statusCode": 301
+    },
+    {
+      "source": "/equipment",
+      "destination": "/tehnologia-i-materiali",
+      "statusCode": 301
+    },
+    {
+      "source": "/equipment/",
+      "destination": "/tehnologia-i-materiali",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/news/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/%D0%BD%D0%BE%D0%B2%D0%BE-%D0%BE%D0%B1%D0%BE%D1%80%D1%8A%D0%B4%D0%B2%D0%B0%D0%BD%D0%B5",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/%D0%BD%D0%BE%D0%B2%D0%BE-%D0%BE%D0%B1%D0%BE%D1%80%D1%8A%D0%B4%D0%B2%D0%B0%D0%BD%D0%B5/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/%D1%82%D1%83%D0%BA-%D1%81%D0%B0-%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B5-%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%D0%B5",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/%D1%82%D1%83%D0%BA-%D1%81%D0%B0-%D0%BD%D0%BE%D0%B2%D0%B8%D1%82%D0%B5-%D1%86%D0%B2%D0%B5%D1%82%D0%BE%D0%B2%D0%B5/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/%D0%B5%D0%BF%D0%BE%D0%BA%D1%81%D0%B8-%D1%84%D0%BB%D0%BE%D1%80%D1%81-%D0%B8%D0%B7%D0%BF%D1%8A%D0%BB%D0%BD%D1%8F%D0%B2%D0%B0-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-%D0%BF%D0%BE-%D0%BE%D0%BF%D0%B8%D0%BA",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/%D0%B5%D0%BF%D0%BE%D0%BA%D1%81%D0%B8-%D1%84%D0%BB%D0%BE%D1%80%D1%81-%D0%B8%D0%B7%D0%BF%D1%8A%D0%BB%D0%BD%D1%8F%D0%B2%D0%B0-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82-%D0%BF%D0%BE-%D0%BE%D0%BF%D0%B8%D0%BA/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/mentor",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/mentor/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/proekti",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/",
+      "destination": "/proekti",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/decorative",
+      "destination": "/nastilki/dekorativni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/decorative/",
+      "destination": "/nastilki/dekorativni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/parging-lots",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/parging-lots/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/manufacturing",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/manufacturing/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/%D1%82%D0%B5%D1%80%D0%B0%D1%81%D0%B8-%D0%B8-%D1%85%D0%B8%D0%B4%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D0%BB%D0%B0%D1%86%D0%B8%D0%B8",
+      "destination": "/nastilki/terasi-i-ploski-pokrivi",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/%D1%82%D0%B5%D1%80%D0%B0%D1%81%D0%B8-%D0%B8-%D1%85%D0%B8%D0%B4%D1%80%D0%BE%D0%B8%D0%B7%D0%BE%D0%BB%D0%B0%D1%86%D0%B8%D0%B8/",
+      "destination": "/nastilki/terasi-i-ploski-pokrivi",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/food",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/project-cat/food/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B5%D1%81%D0%BE-%D0%B8-%D0%BC%D0%B5%D1%81%D0%BD%D0%B8-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%B8",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B5%D1%81%D0%BE-%D0%B8-%D0%BC%D0%B5%D1%81%D0%BD%D0%B8-%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%B8/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B5%D1%81%D0%BE%D0%BA%D0%BE%D0%BC%D0%B1%D0%B8%D0%BD%D0%B0%D1%82",
+      "destination": "/nastilki/mandri-i-klanitsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B5%D1%81%D0%BE%D0%BA%D0%BE%D0%BC%D0%B1%D0%B8%D0%BD%D0%B0%D1%82/",
+      "destination": "/nastilki/mandri-i-klanitsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B0-%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0",
+      "destination": "/nastilki/mandri-i-klanitsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B0%D0%BD%D0%B4%D1%80%D0%B0-%D0%B2%D0%B5%D0%BB%D0%B8%D0%BA%D0%B0/",
+      "destination": "/nastilki/mandri-i-klanitsi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0-%D0%B7%D0%B0-%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B8-%D0%BF%D0%BE%D0%BB%D0%B8%D1%83%D1%80%D0%B5%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0-%D0%BD%D0%B0",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0-%D0%B7%D0%B0-%D0%BA%D0%BE%D0%BD%D1%81%D0%B5%D1%80%D0%B2%D0%B8-%D0%BF%D0%BE%D0%BB%D0%B8%D1%83%D1%80%D0%B5%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0-%D0%BD%D0%B0/",
+      "destination": "/nastilki/hranitelno-vkusova",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%BE%D0%BB%D0%B8%D1%83%D1%80%D0%B5%D1%82%D0%B0%D0%BD-%D1%86%D0%B8%D0%BC%D0%B5%D0%BD-%D0%B2-%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0",
+      "destination": "/nastilki/poliuretanovi-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%BE%D0%BB%D0%B8%D1%83%D1%80%D0%B5%D1%82%D0%B0%D0%BD-%D1%86%D0%B8%D0%BC%D0%B5%D0%BD-%D0%B2-%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0/",
+      "destination": "/nastilki/poliuretanovi-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0-%D0%B7%D0%B0-%D0%B5%D1%82%D0%B5%D1%80%D0%B8%D1%87%D0%BD%D0%B8-%D0%BC%D0%B0%D1%81%D0%BB%D0%B0",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0-%D0%B7%D0%B0-%D0%B5%D1%82%D0%B5%D1%80%D0%B8%D1%87%D0%BD%D0%B8-%D0%BC%D0%B0%D1%81%D0%BB%D0%B0/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0-%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B8-%D0%BF%D1%80%D0%B5",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0-%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B8-%D0%BF%D1%80%D0%B5/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0-3",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0-3/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BE-%D1%85%D0%B0%D0%BB%D0%B5",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BE-%D1%85%D0%B0%D0%BB%D0%B5/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%B4%D1%80%D1%83%D0%B3%D0%B8-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B0-2",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%B4%D1%80%D1%83%D0%B3%D0%B8-%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B0-2/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%B8-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F/",
+      "destination": "/nastilki/proizvodstva-i-skladove",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%BE%D1%80%D1%82%D0%B5%D0%BB%D0%B5%D0%BD-%D0%BF%D0%BE%D0%B4-%D0%B2-%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%BE-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5",
+      "destination": "/nastilki/mortel",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%BE%D1%80%D1%82%D0%B5%D0%BB%D0%B5%D0%BD-%D0%BF%D0%BE%D0%B4-%D0%B2-%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BE%D0%B2%D0%BE-%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5/",
+      "destination": "/nastilki/mortel",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3-%D0%B4%D1%83%D0%BD%D0%B0%D0%B2-2",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3-%D0%B4%D1%83%D0%BD%D0%B0%D0%B2-2/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%BE%D0%B4%D0%B7%D0%B5%D0%BC%D0%B5%D0%BD-%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%BE%D0%B4%D0%B7%D0%B5%D0%BC%D0%B5%D0%BD-%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3-%D1%81%D0%B3%D1%80%D0%B0%D0%B4%D0%B0-%D0%BA%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3-%D1%81%D0%B3%D1%80%D0%B0%D0%B4%D0%B0-%D0%BA%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3%D0%B8-%D0%B8-%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%D0%B8-2023",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BF%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D0%B3%D0%B8-%D0%B8-%D0%B3%D0%B0%D1%80%D0%B0%D0%B6%D0%B8-2023/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%B3%D0%B0%D1%80%D0%B0%D0%B6-2",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%B3%D0%B0%D1%80%D0%B0%D0%B6-2/",
+      "destination": "/nastilki/parkingi-i-garazhi",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%87%D0%B0%D1%81%D1%82%D0%B5%D0%BD-%D0%B4%D0%BE%D0%BC-%D0%B4%D1%8E%D1%81%D0%B5%D0%BB%D0%B4%D0%BE%D1%80%D1%84",
+      "destination": "/nastilki/dekorativni-za-dom-i-ofis",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%87%D0%B0%D1%81%D1%82%D0%B5%D0%BD-%D0%B4%D0%BE%D0%BC-%D0%B4%D1%8E%D1%81%D0%B5%D0%BB%D0%B4%D0%BE%D1%80%D1%84/",
+      "destination": "/nastilki/dekorativni-za-dom-i-ofis",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BA%D1%8A%D1%89%D0%B0-%D0%B7%D0%B0-%D0%B3%D0%BE%D1%81%D1%82%D0%B8",
+      "destination": "/nastilki/dekorativni-za-dom-i-ofis",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BA%D1%8A%D1%89%D0%B0-%D0%B7%D0%B0-%D0%B3%D0%BE%D1%81%D1%82%D0%B8/",
+      "destination": "/nastilki/dekorativni-za-dom-i-ofis",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BA%D0%BE%D0%B7%D0%BC%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D0%BD-%D1%81%D0%B0%D0%BB%D0%BE%D0%BD-1",
+      "destination": "/nastilki/dekorativni-za-dom-i-ofis",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BA%D0%BE%D0%B7%D0%BC%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D0%BD-%D1%81%D0%B0%D0%BB%D0%BE%D0%BD-1/",
+      "destination": "/nastilki/dekorativni-za-dom-i-ofis",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B8-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80",
+      "destination": "/nastilki/epoksidni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D1%81%D0%BA%D0%B8-%D1%86%D0%B5%D0%BD%D1%82%D1%8A%D1%80/",
+      "destination": "/nastilki/epoksidni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0",
+      "destination": "/nastilki/epoksidni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D1%83%D1%87%D0%B8%D0%BB%D0%B8%D1%89%D0%BD%D0%B0-%D0%B1%D0%B0%D0%B7%D0%B0/",
+      "destination": "/nastilki/epoksidni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/old-people-home",
+      "destination": "/nastilki/epoksidni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/old-people-home/",
+      "destination": "/nastilki/epoksidni-nastilki",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%B8%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%B8-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8-%D0%BE%D1%82-2022-%D0%B3",
+      "destination": "/proekti",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/%D0%B8%D0%B7%D0%B1%D1%80%D0%B0%D0%BD%D0%B8-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8-%D0%BE%D1%82-2022-%D0%B3/",
+      "destination": "/proekti",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/venenatis-nam-phasellus",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/portfolio/venenatis-nam-phasellus/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cms_block_cat/epoxy",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cms_block_cat/epoxy/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/woodmart_slider/epoxy",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/woodmart_slider/epoxy/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
       "source": "/nastilki/parking-i-garaji",
       "destination": "/nastilki/parkingi-i-garazhi",
       "statusCode": 301
@@ -52,26 +572,6 @@
     {
       "source": "/blogove/",
       "destination": "/blog",
-      "statusCode": 301
-    },
-    {
-      "source": "/portfolio/old-people-home/",
-      "destination": "/proekti/epoksid-dom-za-stari-hora-shumen",
-      "statusCode": 301
-    },
-    {
-      "source": "/portfolio/паркинги-и-гаражи-2023/",
-      "destination": "/proekti/epoksid-garazh-shumen",
-      "statusCode": 301
-    },
-    {
-      "source": "/portfolio/мортелен-под-в-складово-помещение/",
-      "destination": "/proekti/mortel-sklad-shumen",
-      "statusCode": 301
-    },
-    {
-      "source": "/portfolio/полиуретан-цимен-в-фабрика/",
-      "destination": "/proekti/pu-tsiment-fabrika-shumen",
       "statusCode": 301
     }
   ]

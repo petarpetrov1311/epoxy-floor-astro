@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { mediaFor, photo } from './floor-media.mjs';
+import { mediaFor, photo } from './media.mjs';
 
 export const blogCategories = { guide: 'Ръководства', comparison: 'Сравнения', case: 'Казуси', maintenance: 'Поддръжка' };
 export const dateISO = value => new Date(value).toISOString().slice(0,10);

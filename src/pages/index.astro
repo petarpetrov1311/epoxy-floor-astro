@@ -8,11 +8,13 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/landing/Hero.astro';
 import Navbar from '../components/landing/Navbar.astro';
 import Stats from '../components/landing/Stats.astro';
+import { seoForUrl } from '../lib/site-seo.mjs';
 const homeEntry = await getEntry('pages', 'home');
 const home = homeEntry.data;
+const seo = await seoForUrl('/');
 ---
 
-<Layout title={home.seoTitle} description={home.description}>
+<Layout title={seo.title} description={seo.description} seo={seo}>
   <Navbar />
   <main>
     <Hero />

@@ -4,8 +4,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { load } from 'js-yaml';
-import { PRICING, PRICES_CONFIRMED, pricesFor, priceSpec, priceSentence } from './floor-pricing.mjs';
-import { mediaFor, photo } from './floor-media.mjs';
+import { PRICING, PRICES_CONFIRMED, pricesFor, priceSpec, priceSentence } from './pricing.mjs';
+import { mediaFor, photo } from './media.mjs';
 
 const SEO_DIR = path.resolve(process.cwd(), 'handoff/data');
 export const SITE_CFG = load(readFileSync(path.join(SEO_DIR, 'site.yaml'), 'utf8'));
@@ -106,7 +106,7 @@ export function buildSeo(kind, d, urlPath, ctx = {}) {
   if (kind === 'nastilka' || kind === 'application') {
     graph.push(clean({
       '@type': 'Service', '@id': `${url}#service`, name: short(h1), description: d.description, url,
-      serviceType: d.serviceType || d.keyword, provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: SITE_CFG.organization.areaServed },
+      serviceType: d.keyword, provider: { '@id': ORG_ID }, areaServed: { '@type': 'Country', name: SITE_CFG.organization.areaServed },
       mainEntityOfPage: { '@id': `${url}#webpage` }, offers,
     }));
   }
@@ -140,7 +140,7 @@ export function buildSeo(kind, d, urlPath, ctx = {}) {
       datePublished: d.pubDate ? new Date(d.pubDate).toISOString().slice(0, 10) : null,
       temporalCoverage: d.godina ? String(d.godina) : null,
       image: x.photos.map((p) => ({ '@type': 'ImageObject', url: SITE + p.src, width: p.w, height: p.h, caption: p.alt })),
-      about: x.sys.map((s) => ({ '@id': `${SITE}${s.url}#service` })),
+      about: x.sys.map((s) => ({ '@id': `${SITE}${s.url || s.href}#service` })),
       contentLocation: d.grad ? { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: d.grad, addressCountry: 'BG' } } : null,
       mainEntityOfPage: { '@id': `${url}#webpage` },
     }));

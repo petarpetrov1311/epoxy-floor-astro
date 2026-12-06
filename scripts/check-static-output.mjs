@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { load } from 'js-yaml';
 import { services } from '../src/data/services.js';
 import { publishedProjects } from './project-fixtures.mjs';
 
@@ -8,6 +9,24 @@ import { publishedProjects } from './project-fixtures.mjs';
 const read = path => readFileSync(join('dist', path), 'utf8');
 const home = read('index.html');
 const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const decodeHtml = text => text.replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&#x27;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>');
+const visibleText = html => decodeHtml(html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const plainMarkdown = text => text
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/\*\*([^*]+)\*\*/g, '$1')
+  .replace(/\*([^*]+)\*/g, '$1')
+  .replace(/`([^`]+)`/g, '$1')
+  .replace(/\s+/g, ' ').trim();
+const contentRoute = reference => {
+  const [collection, id] = reference.split('/');
+  const source = readFileSync(join('handoff/content', collection, `${id}.md`), 'utf8');
+  const slug = source.match(/^slug: (.+)$/m)?.[1].trim() || id;
+  if (collection === 'pages') return slug === 'home' ? '/' : `/${slug}`;
+  if (collection === 'legal') return `/${id}`;
+  if (collection === 'nastilki' || collection === 'applications') return `/nastilki/${slug}`;
+  return `/${collection}/${slug}`;
+};
 for (const file of readdirSync('handoff/content/nastilki').filter(file => file.endsWith('.md'))) {
   const source = readFileSync(join('handoff/content/nastilki', file), 'utf8');
   const id = file.replace('.md', '');
@@ -29,6 +48,38 @@ for (const [slug, faqCount] of [['za-nas', 4], ['tsena-nastilki', 5], ['tehnolog
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${slug} must have one main heading`);
   const article = html.match(/<article\b[\s\S]*?<\/article>/)?.[0];
   assert(article?.includes('<h2'), `${slug} must include its Markdown body in initial HTML`);
+  const source = readFileSync(join('handoff/content/pages', `${slug}.md`), 'utf8');
+  const data = load(source.match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
+  const body = source.slice(source.indexOf('\n---', 4) + 4);
+  const articleText = visibleText(article);
+  const pageText = visibleText(html);
+  assert(pageText.includes(plainMarkdown(data.title)), `${slug} is missing its Markdown title`);
+  for (const faq of data.faqs || []) {
+    assert(pageText.includes(plainMarkdown(faq.q)) && pageText.includes(plainMarkdown(faq.a)), `${slug} is missing FAQ content: ${faq.q}`);
+  }
+  for (const reference of data.related || []) {
+    const route = contentRoute(reference);
+    assert(html.includes(`href="${route}"`), `${slug} is missing related link ${reference} (${route})`);
+  }
+  for (const block of body.split(/\r?\n\r?\n/)) {
+    const value = block.trim();
+    if (!value) continue;
+    if (value.startsWith('|')) {
+      for (const row of value.split(/\r?\n/).filter(line => line.startsWith('|') && !/^\|[\s:|-]+\|$/.test(line))) {
+        for (const cell of row.split('|').slice(1, -1)) {
+          const expected = plainMarkdown(cell);
+          if (expected) assert(articleText.includes(expected), `${slug} is missing Markdown table cell: ${expected.slice(0, 80)}`);
+        }
+      }
+      continue;
+    }
+    const isList = /^(?:[-*]|\d+\.)\s/m.test(value);
+    const lines = isList ? value.split(/\r?\n/).filter(line => /^(?:[-*]|\d+\.)\s/.test(line)) : [value];
+    for (const line of lines) {
+      const expected = plainMarkdown(line.replace(/^#{1,6}\s+/, '').replace(/^(?:[-*]|\d+\.)\s+/, ''));
+      if (expected) assert(articleText.includes(expected), `${slug} is missing Markdown content: ${expected.slice(0, 80)}`);
+    }
+  }
 }
 const epoxy = read('nastilki/epoksidni/index.html');
 assert(!epoxy.includes('<astro-island'), 'Epoxy flooring content must render without React hydration');
@@ -67,8 +118,15 @@ for (const project of publishedProjects) {
   }
 }
 const redirects = read('_redirects');
-for (const project of publishedProjects.filter(({ data }) => data.oldUrl)) {
+for (const project of publishedProjects.filter(({ data }) => data.oldUrl && !data.noindex)) {
   assert(redirects.includes(`${project.data.oldUrl} ${project.url} 301`), `${project.data.slug} must have a 301 redirect from ${project.data.oldUrl}`);
+}
+const redirectMap = load(readFileSync('handoff/data/redirects.yaml', 'utf8')).redirects;
+for (const rule of redirectMap) {
+  const source = rule.from.replace(/\/$/, '') || '/';
+  const destination = rule.to.replace(/\/$/, '') || '/';
+  if (source === '/' || source === destination) continue;
+  assert(redirects.includes(`${source} ${destination} 301`), `${source} must have a 301 redirect to ${destination}`);
 }
 const sectionIds = [...home.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual(sectionIds, ['hero', 'stats', 'services', 'problems', 'why-choose-us', 'benefits', 'faq', 'contact']);

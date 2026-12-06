@@ -1,5 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle, Send } from 'lucide-react';
+
+const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 
 const initialFormState = {
   name: '',
@@ -7,6 +10,7 @@ const initialFormState = {
   phone: '',
   company: '',
   message: '',
+  consent: false,
   website: ''
 };
 
@@ -17,6 +21,162 @@ export default function QuoteForm({ systems = [], applications = [] }) {
   const [submitError, setSubmitError] = useState('');
   const [selectedSystem, setSelectedSystem] = useState('');
   const [selectedApplication, setSelectedApplication] = useState('');
+  const formRef = useRef(null);
+  const turnstileContainerRef = useRef(null);
+  const turnstileWidgetIdRef = useRef(null);
+  const turnstileTokenRef = useRef('');
+  const turnstileScriptPromiseRef = useRef(null);
+  const turnstileResolveRef = useRef(null);
+  const turnstileRejectRef = useRef(null);
+  const turnstileTimeoutRef = useRef(null);
+
+  const clearTurnstileWait = () => {
+    if (turnstileTimeoutRef.current) {
+      clearTimeout(turnstileTimeoutRef.current);
+      turnstileTimeoutRef.current = null;
+    }
+    turnstileResolveRef.current = null;
+    turnstileRejectRef.current = null;
+  };
+
+  const teardownTurnstile = () => {
+    clearTurnstileWait();
+    if (typeof window !== 'undefined' && window.turnstile && turnstileWidgetIdRef.current != null) {
+      try {
+        window.turnstile.remove(turnstileWidgetIdRef.current);
+      } catch {
+        // The widget may already be gone.
+      }
+      turnstileWidgetIdRef.current = null;
+    }
+    turnstileTokenRef.current = '';
+  };
+
+  const loadTurnstile = () => {
+    if (typeof window === 'undefined') {
+      return Promise.reject(new Error('Проверката за сигурност не е налична.'));
+    }
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (turnstileScriptPromiseRef.current) return turnstileScriptPromiseRef.current;
+
+    turnstileScriptPromiseRef.current = new Promise((resolve, reject) => {
+      let script = document.querySelector('script[data-efl-turnstile]');
+      const handleLoad = () => {
+        if (window.turnstile) resolve(window.turnstile);
+        else reject(new Error('Проверката за сигурност не се зареди.'));
+      };
+      const handleError = () => {
+        script?.remove();
+        turnstileScriptPromiseRef.current = null;
+        reject(new Error('Проверката за сигурност не се зареди.'));
+      };
+
+      if (script) {
+        script.addEventListener('load', handleLoad, { once: true });
+        script.addEventListener('error', handleError, { once: true });
+        return;
+      }
+
+      script = document.createElement('script');
+      script.src = TURNSTILE_SCRIPT;
+      script.async = true;
+      script.defer = true;
+      script.dataset.eflTurnstile = 'true';
+      script.addEventListener('load', handleLoad, { once: true });
+      script.addEventListener('error', handleError, { once: true });
+      document.head.appendChild(script);
+    });
+
+    return turnstileScriptPromiseRef.current;
+  };
+
+  const ensureTurnstileWidget = async () => {
+    if (!TURNSTILE_SITE_KEY) {
+      throw new Error('Формата временно не е активна. Свържете се с нас по телефона.');
+    }
+
+    const turnstile = await loadTurnstile();
+    if (turnstileWidgetIdRef.current != null) return turnstile;
+    if (!turnstileContainerRef.current) {
+      throw new Error('Проверката за сигурност не е налична.');
+    }
+
+    turnstileWidgetIdRef.current = turnstile.render(turnstileContainerRef.current, {
+      sitekey: TURNSTILE_SITE_KEY,
+      action: 'quote',
+      language: 'bg',
+      theme: 'light',
+      size: 'flexible',
+      appearance: 'interaction-only',
+      execution: 'execute',
+      callback: (token) => {
+        turnstileTokenRef.current = token;
+        const resolve = turnstileResolveRef.current;
+        clearTurnstileWait();
+        resolve?.(token);
+      },
+      'error-callback': () => {
+        const reject = turnstileRejectRef.current;
+        clearTurnstileWait();
+        const error = new Error('Проверката за сигурност не премина. Опитайте отново.');
+        if (reject) reject(error);
+        else setSubmitError(error.message);
+      },
+      'expired-callback': () => {
+        turnstileTokenRef.current = '';
+      },
+    });
+
+    return turnstile;
+  };
+
+  const getTurnstileToken = async () => {
+    const turnstile = await ensureTurnstileWidget();
+    const widgetId = turnstileWidgetIdRef.current;
+    const existing = turnstile.getResponse(widgetId);
+    if (existing) return existing;
+
+    return new Promise((resolve, reject) => {
+      turnstileResolveRef.current = resolve;
+      turnstileRejectRef.current = reject;
+      turnstileTimeoutRef.current = setTimeout(() => {
+        clearTurnstileWait();
+        reject(new Error('Проверката за сигурност се забави. Опитайте отново.'));
+      }, 20000);
+
+      try {
+        turnstile.reset(widgetId);
+        turnstile.execute(widgetId);
+      } catch {
+        clearTurnstileWait();
+        reject(new Error('Проверката за сигурност не премина. Опитайте отново.'));
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || submitted) return undefined;
+    const formElement = formRef.current;
+    if (!formElement) return undefined;
+    let started = false;
+    const warmUp = () => {
+      if (started) return;
+      started = true;
+      ensureTurnstileWidget().catch(() => {
+        // The error is shown when the visitor submits the form.
+      });
+    };
+
+    formElement.addEventListener('focusin', warmUp, { once: true });
+    formElement.addEventListener('pointerdown', warmUp, { once: true });
+
+    return () => {
+      formElement.removeEventListener('focusin', warmUp);
+      formElement.removeEventListener('pointerdown', warmUp);
+      teardownTurnstile();
+    };
+  }, [submitted]);
+
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('sistema');
     if (systems.some(system => system.id === requested)) setSelectedSystem(requested);
@@ -28,38 +188,50 @@ export default function QuoteForm({ systems = [], applications = [] }) {
     e.preventDefault();
     setLoading(true);
     setSubmitError('');
+    let succeeded = false;
 
     try {
+      const turnstileToken = await getTurnstileToken();
+      const sistema = systems.find(system => system.id === selectedSystem)?.label || '';
+      const prilozhenie = applications.find(application => application.id === selectedApplication)?.label || '';
       const response = await fetch('/api/quote', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ ...form, message: [systems.find(system => system.id === selectedSystem)?.label, applications.find(application => application.id === selectedApplication)?.label, form.message].filter(Boolean).join('\n\n') })
+        body: JSON.stringify({ ...form, sistema, prilozhenie, turnstileToken })
       });
 
       const result = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        throw new Error(result.error || 'Unable to send the quote request right now.');
+        throw new Error(result.error || 'Заявката не можа да бъде изпратена.');
       }
 
       setSubmitted(true);
+      succeeded = true;
+      if (typeof window !== 'undefined') {
+        window.eflTrack?.('generate_lead', { form: 'quote' });
+      }
       setForm(initialFormState);
       setTimeout(() => {
         setSubmitted(false);
       }, 4000);
     } catch (error) {
-      setSubmitError(error.message || 'Unable to send the quote request right now.');
+      setSubmitError(error.message || 'Заявката не можа да бъде изпратена. Опитайте отново.');
     } finally {
       setLoading(false);
+      if (!succeeded && typeof window !== 'undefined' && window.turnstile && turnstileWidgetIdRef.current != null) {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+        turnstileTokenRef.current = '';
+      }
     }
   };
 
   const handleChange = (e) => {
     setForm((currentForm) => ({
       ...currentForm,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.type === 'checkbox' ? e.target.checked : e.target.value
     }));
   };
 
@@ -76,7 +248,7 @@ export default function QuoteForm({ systems = [], applications = [] }) {
       </p>
     </div>
   ) : (
-    <form action="/api/quote" method="post" onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
+    <form ref={formRef} action="/api/quote" method="post" onSubmit={handleSubmit} className="grid gap-5 md:grid-cols-2">
       <noscript>За изпращане на заявката включете JavaScript или се свържете с нас на +359 898 512 776.</noscript>
       <div className="hidden">
         <label htmlFor="website">Website</label>
@@ -170,7 +342,43 @@ export default function QuoteForm({ systems = [], applications = [] }) {
         />
       </div>
 
+      {TURNSTILE_SITE_KEY && (
+        <div className="md:col-span-2">
+          <div ref={turnstileContainerRef} />
+          <p className="mt-2 text-xs text-muted-foreground">
+            Защитено от Cloudflare Turnstile.{' '}
+            <a
+              href="https://www.cloudflare.com/turnstile-privacy-policy/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              Поверителност
+            </a>
+          </p>
+        </div>
+      )}
+
       <div className="md:col-span-2">
+        <label htmlFor="quote-consent" className="mb-3 flex items-start gap-3 text-sm text-foreground">
+          <input
+            type="checkbox"
+            name="consent"
+            id="quote-consent"
+            checked={form.consent}
+            onChange={handleChange}
+            required
+            className="mt-1 h-4 w-4 flex-shrink-0 accent-primary"
+          />
+          <span>
+            Запознат/а съм с{' '}
+            <a href="/privacy-policy" className="underline underline-offset-2">политиката за поверителност</a>
+            {' '}и{' '}
+            <a href="/politika-za-biskvitki" className="underline underline-offset-2">политиката за бисквитки</a>.
+            <span className="text-primary"> *</span>
+          </span>
+        </label>
+
         {submitError && (
           <p role="alert" className="mb-3 rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {submitError}
